@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARON Skisenter - Bestilling</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400;1,700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-blobs"></div>
+
+    <div class="glass-container">
+        {% if success %}
+        <div class="receipt">
+            <h3>Kvittering</h3>
+            <div class="receipt-info">
+                <p><strong>Kunde:</strong> {{ user.navn }}</p>
+                <p><strong>E-post:</strong> {{ user.epost }}</p>
+                <p><strong>Dato:</strong> {{ user.dato }}</p>
+            </div>
+            
+            <ul class="receipt-list">
+                {% for type, count in bestilling %}
+                <li>
+                    <span>{{ type }}</span>
+                    <span>{{ count }} stk</span>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <div class="receipt-actions">
+                <button onclick="window.print()" class="save-btn">Lagre PDF / Print</button>
+                <a href="/" class="back-link">Ny bestilling</a>
+            </div>
+        </div>
+
+        {% else %}
+        <h2 class="title-left">ARON Skisenter</h2>
+        
+        <form method="POST">
+            <div class="input-group">
+                <label>DITT NAVN</label>
+                <input type="text" name="navn" placeholder="Ola Nordmann" required>
+            </div>
+
+            <div class="input-group">
+                <label>E-POST ADRESSE</label>
+                <input type="email" name="epost" placeholder="ola@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>DATO FOR BESØK</label>
+                <input type="date" name="dato" required>
+            </div>
+
+            <div class="input-group">
+                <label>VELG HEISKORT</label>
+                <div class="ticket-selection">
+                    <div class="ticket-row">
+                        <span>Voksen (Voksenbillett)</span>
+                        <input type="number" name="antall_voksen" value="0" min="0">
+                    </div>
+                    <div class="ticket-row">
+                        <span>Barn (Barnebillett)</span>
+                        <input type="number" name="antall_barn" value="0" min="0">
+                    </div>
+                    <div class="ticket-row">
+                        <span>Helgepass (Fre-Søn)</span>
+                        <input type="number" name="antall_helgepass" value="0" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="main-btn">BESTILL NÅ</button>
+        </form>
+        {% endif %}
+    </div>
+
+</body>
+</html>
